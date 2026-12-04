@@ -1,0 +1,6 @@
+Django>=5.0,<6
+Pillow
+whitenoise
+python-dotenv
+psycopg[binary]
+gunicorn; sys_platform != "win32"
