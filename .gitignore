@@ -1,0 +1,33 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# uploaded files
+/data/
+/uploads/
+/media/
+/backend/media/
+
+# database dumps and backups
+*.sql
+*.dump
+*.backup
+/backup*/
+
+# python
+venv/
+__pycache__/
+*.pyc
+/backend/staticfiles/
+
+# node
+node_modules/
+/frontend/dist/
+
+# logs, editor and OS
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
