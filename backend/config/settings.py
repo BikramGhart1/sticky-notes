@@ -70,6 +70,8 @@ REST_FRAMEWORK = {
         "note_create": "60/min",
         "upload": "30/hour",
         "register_status": "20/hour",
+        "answer_create": "30/min",
+        "group_create": "15/min",
     },
 }
 

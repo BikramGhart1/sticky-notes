@@ -1,16 +1,25 @@
+from django.core.exceptions import PermissionDenied as DjangoPermissionDenied
+from django.http import Http404
 from rest_framework import exceptions
 from rest_framework.views import exception_handler
 
+
 def api_exception_handler(exc, context):
+    if isinstance(exc, Http404):
+        exc = exceptions.NotFound()
+    elif isinstance(exc, DjangoPermissionDenied):
+        exc = exceptions.PermissionDenied()
+
     response = exception_handler(exc, context)
     if response is None:
         return None
-    
+
     codes = exc.get_codes() if hasattr(exc, "get_codes") else None
-    error = {
-        "code": codes if isinstance(codes, str) else "validation_error",
-        "message": "",
-    }
+    code = codes if isinstance(codes, str) else "validation_error"
+    if isinstance(exc, exceptions.AuthenticationFailed):
+        code = "invalid_credentials"
+
+    error = {"code": code, "message": ""}
 
     if isinstance(exc, exceptions.ValidationError):
         data = response.data

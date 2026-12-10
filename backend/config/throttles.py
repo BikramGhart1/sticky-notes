@@ -41,5 +41,13 @@ class UploadThrottle(UserThrottle):
     scope = "upload"
     
     
+class GroupCreateThrottle(UserThrottle):
+    scope = "group_create"
+    
+    
+class AnswerCreateThrottle(UserThrottle):
+    scope = "answer_create"
+         
+    
 class RegisterStatusThrottle(IPThrottle):
     scope = "register_status"
